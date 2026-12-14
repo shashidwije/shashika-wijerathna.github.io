@@ -156,7 +156,7 @@ nav a.on {
     width: 160px;
     height: 160px;
 
-    border-radius: 50%;
+    border-radius: 0;
     background: var(--box);
     border: 2px solid var(--line);
 
