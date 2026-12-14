@@ -1260,3 +1260,342 @@ h2 {
         transition: none;
     }
 }
+
+/* =========================================
+   EXPERIENCE PAGE
+   ========================================= */
+
+.experience-page {
+    padding-bottom: 20px;
+}
+
+/* Main section headings */
+
+.experience-page .experience-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--heading);
+    font-size: 20px;
+    font-weight: 700;
+
+    border-bottom: 1px solid var(--line);
+
+    padding-bottom: 7px;
+    margin: 22px 0 14px;
+}
+
+.experience-heading i {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+/* Compact experience entries */
+
+.experience-page .edu-entry {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+}
+
+.experience-page .edu-title h2 {
+    font-size: 18px;
+}
+
+.experience-page .edu-body {
+    padding: 10px 14px;
+}
+
+.experience-page .edu-header {
+    margin-bottom: 7px;
+}
+
+.experience-page .course-tags {
+    margin-top: 7px;
+}
+
+/* =========================================
+   EXPANDABLE CONTENT
+   ========================================= */
+
+.experience-details {
+    border-top: 1px solid var(--line);
+
+    margin-top: 8px;
+    padding-top: 7px;
+}
+
+.experience-details summary {
+    color: var(--accent);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    padding: 3px 0;
+}
+
+.experience-details summary:hover {
+    text-decoration: underline;
+}
+
+.experience-details[open] summary {
+    margin-bottom: 8px;
+}
+
+.experience-details p {
+    font-size: 12px;
+}
+
+/* =========================================
+   MENTORSHIP STATISTICS
+   ========================================= */
+
+.mentor-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.mentor-stat {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    background: var(--bg);
+
+    border: 1px solid var(--line);
+    border-radius: 5px;
+
+    padding: 9px 10px;
+    text-align: center;
+}
+
+.mentor-stat strong {
+    font-size: 26px;
+    font-weight: 750;
+
+    line-height: 1.2;
+    color: var(--accent);
+}
+
+.mentor-stat span {
+    font-size: 11px;
+    color: var(--muted);
+
+    margin-top: 4px;
+}
+
+/* Student names */
+
+.mentee-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 7px;
+}
+
+.mentee-grid > div {
+    background: var(--bg);
+
+    border: 1px solid var(--line);
+    border-radius: 4px;
+
+    padding: 7px 10px;
+}
+
+.mentee-grid strong {
+    display: block;
+    font-size: 12px;
+}
+
+.mentee-grid span {
+    display: block;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =========================================
+   TEACHING COURSE TABLE
+   ========================================= */
+
+.experience-table-wrap {
+    overflow-x: auto;
+}
+
+.experience-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    font-size: 12px;
+    background: var(--bg);
+}
+
+.experience-table th {
+    background: var(--tag);
+    color: var(--heading);
+
+    text-align: left;
+    font-weight: 650;
+
+    padding: 7px 10px;
+}
+
+.experience-table td {
+    color: var(--ink);
+
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+.experience-table td:first-child {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.experience-table td:last-child {
+    white-space: nowrap;
+}
+
+/* =========================================
+   CONFERENCES AND ACADEMIC SERVICE
+   ========================================= */
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.activity-row {
+    display: grid;
+
+    grid-template-columns:
+        80px minmax(0, 1fr);
+
+    gap: 10px;
+
+    padding: 7px 0;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.activity-row:last-child {
+    border-bottom: none;
+}
+
+.activity-year {
+    color: var(--accent);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.activity-row strong {
+    color: var(--heading);
+    font-size: 13px;
+}
+
+.activity-row p {
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.55;
+
+    margin: 2px 0;
+}
+
+/* Conference awards */
+
+.activity-award {
+    display: inline-block;
+
+    background: var(--tag);
+    color: var(--heading);
+
+    font-size: 11px;
+    font-weight: 500;
+
+    border-radius: 4px;
+
+    padding: 3px 8px;
+    margin: 4px 0;
+}
+
+.activity-award i {
+    color: var(--accent);
+    margin-right: 4px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 800px) {
+
+    .mentee-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .experience-page .experience-heading {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .experience-page .edu-body {
+        padding: 10px 12px;
+    }
+
+    .experience-page .edu-title h2 {
+        font-size: 17px;
+    }
+
+    .mentor-stats {
+        gap: 5px;
+    }
+
+    .mentor-stat {
+        padding: 8px 4px;
+    }
+
+    .mentor-stat strong {
+        font-size: 22px;
+    }
+
+    .mentor-stat span {
+        font-size: 10px;
+    }
+
+    .mentee-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .activity-row {
+        grid-template-columns:
+            60px minmax(0, 1fr);
+
+        gap: 7px;
+    }
+
+    .experience-table {
+        font-size: 11px;
+    }
+
+    .experience-table th,
+    .experience-table td {
+        padding: 6px 8px;
+    }
+}
+
