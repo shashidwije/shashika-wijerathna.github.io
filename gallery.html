@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science in Frames | Shashika Wijerathna</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+.gallery-page{padding-top:22px;padding-bottom:30px;--gallery-blue:var(--accent,#1a5fb4)}
+.gallery-page h1{font-size:30px;color:var(--heading);margin:0 0 5px}
+.gallery-intro{color:var(--tagline);font-style:italic;margin:0 0 20px;font-size:14px}
+.gallery-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.gallery-filter{font:inherit;font-size:12px;cursor:pointer;border:1px solid var(--line);background:var(--box);color:var(--ink);border-radius:5px;padding:6px 13px}
+.gallery-filter[aria-pressed="true"]{background:var(--gallery-blue);color:var(--bg);border-color:var(--gallery-blue)}
+.gallery-filter:focus-visible,.gallery-photo:focus-visible,.gallery-more:focus-visible{outline:2px solid var(--gallery-blue);outline-offset:3px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.gallery-post{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--bg);min-width:0}
+.gallery-post[hidden]{display:none}
+.gallery-photo{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;border:0;padding:0;background:var(--box);color:var(--muted);cursor:pointer;font:inherit}
+.gallery-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.gallery-photo:hover img{transform:scale(1.035)}
+.gallery-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;font-size:12px;padding:12px;box-sizing:border-box}
+.gallery-placeholder i{font-size:32px;color:var(--tagline)}
+.gallery-photo img[hidden]{display:none}
+.gallery-expand{position:absolute;right:10px;bottom:10px;border-radius:4px;padding:5px 8px;background:rgba(0,0,0,.62);color:white;font-size:12px}
+.gallery-caption{padding:15px 16px 16px}
+.gallery-category{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--tagline);font-weight:600;margin:0 0 5px}
+.gallery-caption h2{font-size:17px;line-height:1.4;color:var(--heading);margin:0 0 7px}
+.gallery-caption p:not(.gallery-category){font-size:13px;line-height:1.65;color:var(--ink);margin:0 0 9px}
+.gallery-tags{font-size:11px;color:var(--muted);margin-top:10px}
+.gallery-more{font:inherit;font-size:12px;font-weight:600;color:var(--gallery-blue);background:none;border:0;padding:0;cursor:pointer}
+.gallery-more:hover{text-decoration:underline}
+.gallery-detail{display:none}
+.gallery-dialog{width:min(950px,calc(100% - 30px));max-height:90vh;overflow:auto;box-sizing:border-box;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.gallery-dialog::backdrop{background:rgba(0,0,0,.72)}
+.gallery-dialog-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.gallery-dialog-visual{background:var(--box);min-height:220px;display:grid;place-items:center}
+.gallery-dialog-visual img{display:block;max-width:100%;max-height:76vh;object-fit:contain}
+.gallery-dialog-visual img[hidden]{display:none}
+.gallery-dialog-text{padding:28px;line-height:1.7}
+.gallery-dialog-text h2{font-size:23px;color:var(--heading);line-height:1.35;margin:8px 0 14px}
+.gallery-dialog-text p{font-size:14px;margin:0 0 12px}
+.gallery-dialog-text a{color:var(--accent)}
+.gallery-close{position:sticky;top:8px;float:right;margin:8px 8px 0 0;width:34px;height:34px;z-index:2;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;font-size:18px}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}}
+@media(max-width:550px){.gallery-grid,.gallery-dialog-inner{grid-template-columns:1fr}.gallery-page h1{font-size:26px}.gallery-dialog-text{padding:20px}.gallery-dialog-visual img{max-height:48vh}}
+@media(prefers-reduced-motion:reduce){.gallery-photo img{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Shashika Wijerathna</a>
+<nav>
+<a href="education.html">Education</a>
+<a href="experience.html">Experience</a>
+<a href="projects.html">Projects</a>
+<a href="publications.html">Publications</a>
+<a href="conferences.html">Conferences</a>
+<a href="awards.html">Awards</a>
+<a class="on" aria-current="page" href="gallery.html">Gallery</a>
+</nav></div></header>
+<main class="wrap gallery-page">
+<h1>Science in Frames</h1>
+<p class="gallery-intro">Small glimpses into the atomic world, experimental physics, and life in the laboratory.</p>
+<div class="gallery-filters" aria-label="Filter gallery posts">
+<button type="button" class="gallery-filter" data-filter="all" aria-pressed="true">All</button>
+<button type="button" class="gallery-filter" data-filter="atomic" aria-pressed="false">Atomic World</button>
+<button type="button" class="gallery-filter" data-filter="lab" aria-pressed="false">Lab Life</button>
+<button type="button" class="gallery-filter" data-filter="physics" aria-pressed="false">Physics Explained</button>
+<button type="button" class="gallery-filter" data-filter="computing" aria-pressed="false">Scientific Computing</button>
+</div>
+<div class="gallery-grid">
+
+<!-- Before we see atoms -->
+<article class="gallery-post" data-category="atomic physics">
+    <button type="button" class="gallery-photo" aria-label="Open post: Before we see atoms">
+        <span class="gallery-placeholder"><i class="fa-solid fa-microscope" aria-hidden="true"></i>Photo coming soon</span>
+        <img src="assets/gallery/au111.jpg" alt="Before we see atoms" loading="lazy" onerror="this.hidden=true">
+        <span class="gallery-expand" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+    </button>
+    <div class="gallery-caption">
+        <p class="gallery-category">The Atomic World</p>
+        <h2>Before we see atoms</h2>
+        <p class="gallery-short">What looks perfectly smooth to our eyes can be an entirely different world under a scanning tunneling microscope. Behind every atomic-resolution image is a considerable amount of surface preparation.</p>
+        <button type="button" class="gallery-more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        <div class="gallery-tags">Surface Science · STM</div>
+        <div class="gallery-detail"><p>Sputtering removes contaminants through momentum transfer, but it can also introduce surface defects. Annealing allows atoms to diffuse and rearrange into lower-energy configurations. A clean surface is not necessarily a smooth surface — these two processes complement each other.</p></div>
+    </div>
+</article>
+
+<!-- Creating almost nothing -->
+<article class="gallery-post" data-category="lab">
+    <button type="button" class="gallery-photo" aria-label="Open post: Creating almost nothing">
+        <span class="gallery-placeholder"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i>Photo coming soon</span>
+        <img src="assets/gallery/uhv.jpg" alt="Creating almost nothing" loading="lazy" onerror="this.hidden=true">
+        <span class="gallery-expand" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+    </button>
+    <div class="gallery-caption">
+        <p class="gallery-category">Behind the Experiment</p>
+        <h2>Creating almost nothing</h2>
+        <p class="gallery-short">To study individual molecules, we first need to remove almost everything around them. Welcome to the world of ultra-high vacuum.</p>
+        <button type="button" class="gallery-more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        <div class="gallery-tags">UHV · Instrumentation</div>
+        <div class="gallery-detail"><p>Ultra-high vacuum reduces the rate at which residual gas molecules reach a sample. This helps preserve clean surfaces and makes controlled molecular deposition and atomic-scale measurements possible.</p></div>
+    </div>
+</article>
+
+<!-- From frequency to force -->
+<article class="gallery-post" data-category="computing physics">
+    <button type="button" class="gallery-photo" aria-label="Open post: From frequency to force">
+        <span class="gallery-placeholder"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Photo coming soon</span>
+        <img src="assets/gallery/sader_jarvis.png" alt="From frequency to force" loading="lazy" onerror="this.hidden=true">
+        <span class="gallery-expand" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+    </button>
+    <div class="gallery-caption">
+        <p class="gallery-category">Scientific Computing</p>
+        <h2>From frequency to force</h2>
+        <p class="gallery-short">Our AFM measures frequency shifts, not forces directly. The Sader–Jarvis equation helps us translate those measurements into atomic-scale interactions.</p>
+        <button type="button" class="gallery-more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        <div class="gallery-tags">Python · Force Spectroscopy</div>
+        <div class="gallery-detail"><p>By applying force inversion to frequency-shift spectroscopy, we can estimate the vertical tip–sample force and integrate it to obtain an interaction potential. Sensor calibration, baseline selection and numerical stability all matter. <a href="https://doi.org/10.1063/1.1667267" target="_blank" rel="noopener noreferrer">Original Sader–Jarvis paper</a>.</p></div>
+    </div>
+</article>
+
+<!-- Moving a single molecule -->
+<article class="gallery-post" data-category="atomic physics">
+    <button type="button" class="gallery-photo" aria-label="Open post: Moving a single molecule">
+        <span class="gallery-placeholder"><i class="fa-solid fa-atom" aria-hidden="true"></i>Photo coming soon</span>
+        <img src="assets/gallery/molecule.jpg" alt="Moving a single molecule" loading="lazy" onerror="this.hidden=true">
+        <span class="gallery-expand" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+    </button>
+    <div class="gallery-caption">
+        <p class="gallery-category">Molecular Manipulation</p>
+        <h2>Moving a single molecule</h2>
+        <p class="gallery-short">How much force does it take to change the shape of one molecule? At this scale, even piconewtons matter.</p>
+        <button type="button" class="gallery-more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        <div class="gallery-tags">qPlus AFM · Molecular Physics</div>
+        <div class="gallery-detail"><p>Using a scanning probe to apply mechanical loads opens up a way to investigate molecular conformational changes. Quantitative force spectroscopy helps connect these changes with the underlying interaction energy landscape.</p></div>
+    </div>
+</article>
+
+<!-- Heat, vacuum and patience -->
+<article class="gallery-post" data-category="lab">
+    <button type="button" class="gallery-photo" aria-label="Open post: Heat, vacuum and patience">
+        <span class="gallery-placeholder"><i class="fa-solid fa-temperature-high" aria-hidden="true"></i>Photo coming soon</span>
+        <img src="assets/gallery/evaporator.jpg" alt="Heat, vacuum and patience" loading="lazy" onerror="this.hidden=true">
+        <span class="gallery-expand" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+    </button>
+    <div class="gallery-caption">
+        <p class="gallery-category">Lab Life</p>
+        <h2>Heat, vacuum and patience</h2>
+        <p class="gallery-short">Sometimes preparing an experiment takes much longer than collecting the actual data. Baking and degassing are part of that story.</p>
+        <button type="button" class="gallery-more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        <div class="gallery-tags">Experimental Physics · UHV</div>
+        <div class="gallery-detail"><p>Heating vacuum components and carefully degassing a molecular source can reduce unwanted outgassing. Monitoring the residual gas composition helps us understand whether the vacuum environment is suitable for an experiment.</p></div>
+    </div>
+</article>
+
+<!-- Nature’s atomic patterns -->
+<article class="gallery-post" data-category="atomic physics">
+    <button type="button" class="gallery-photo" aria-label="Open post: Nature’s atomic patterns">
+        <span class="gallery-placeholder"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Photo coming soon</span>
+        <img src="assets/gallery/silicon.jpg" alt="Nature’s atomic patterns" loading="lazy" onerror="this.hidden=true">
+        <span class="gallery-expand" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+    </button>
+    <div class="gallery-caption">
+        <p class="gallery-category">The Atomic World</p>
+        <h2>Nature’s atomic patterns</h2>
+        <p class="gallery-short">Silicon atoms rearrange at the surface, forming characteristic dimer rows. Even a familiar semiconductor hides remarkable atomic-scale physics.</p>
+        <button type="button" class="gallery-more">Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        <div class="gallery-tags">Si(100) · Surface Reconstruction</div>
+        <div class="gallery-detail"><p>On the reconstructed Si(100) surface, neighboring silicon atoms form dimers to reduce surface energy. STM contrast reflects the electronic structure as well as the atomic geometry, so interpreting these patterns requires care.</p></div>
+    </div>
+</article>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="social-links"><a href="mailto:a.wijerathna@queensu.ca"><i class="fa-solid fa-envelope"></i> Email</a> <a href="https://scholar.google.com/scholar?q=Shashika+Wijerathna" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-graduation-cap"></i> Google Scholar</a></div>
+<p class="copyright">&copy; 2026 Shashika Wijerathna</p>
+</div></footer>
+<dialog class="gallery-dialog" id="gallery-dialog" aria-labelledby="gallery-dialog-title">
+<button type="button" class="gallery-close" aria-label="Close post">&times;</button>
+<div class="gallery-dialog-inner">
+<div class="gallery-dialog-visual"><img id="gallery-large-image" alt=""><span id="gallery-no-image" hidden>Photo coming soon</span></div>
+<div class="gallery-dialog-text">
+<div class="gallery-category" id="gallery-dialog-category"></div>
+<h2 id="gallery-dialog-title"></h2>
+<p id="gallery-dialog-caption"></p>
+<div id="gallery-dialog-detail"></div>
+<div class="gallery-tags" id="gallery-dialog-tags"></div>
+</div></div>
+</dialog>
+<script>
+const filters = document.querySelectorAll('.gallery-filter');
+const posts = document.querySelectorAll('.gallery-post');
+filters.forEach(button => button.addEventListener('click', () => {
+    filters.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    const selected = button.dataset.filter;
+    posts.forEach(post => {
+        post.hidden = selected !== 'all' && !post.dataset.category.split(' ').includes(selected);
+    });
+}));
+const dialog = document.getElementById('gallery-dialog');
+const largeImage = document.getElementById('gallery-large-image');
+const noImage = document.getElementById('gallery-no-image');
+let previousFocus;
+largeImage.addEventListener('error', () => {largeImage.hidden = true; noImage.hidden = false;});
+function openPost(post) {
+    previousFocus = document.activeElement;
+    const image = post.querySelector('.gallery-photo img');
+    largeImage.hidden = image.hidden;
+    noImage.hidden = !image.hidden;
+    largeImage.src = image.src;
+    largeImage.alt = image.alt;
+    document.getElementById('gallery-dialog-title').textContent = post.querySelector('h2').textContent;
+    document.getElementById('gallery-dialog-category').textContent = post.querySelector('.gallery-category').textContent;
+    document.getElementById('gallery-dialog-caption').textContent = post.querySelector('.gallery-short').textContent;
+    document.getElementById('gallery-dialog-tags').textContent = post.querySelector('.gallery-tags').textContent;
+    document.getElementById('gallery-dialog-detail').replaceChildren(...Array.from(post.querySelector('.gallery-detail').children, el => el.cloneNode(true)));
+    dialog.showModal();
+}
+posts.forEach(post => post.querySelectorAll('.gallery-photo,.gallery-more').forEach(button => button.addEventListener('click', () => openPost(post))));
+dialog.querySelector('.gallery-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+dialog.addEventListener('close', () => { if (previousFocus) previousFocus.focus(); });
+</script>
+</body>
+</html>
