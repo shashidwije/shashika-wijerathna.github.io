@@ -1,0 +1,58 @@
+/* Conference page only. Load after style.css. */
+.conferences-page { padding-top: 20px; padding-bottom: 20px; }
+.conferences-page h1 { color: var(--heading); font-size: 30px; margin: 0 0 5px; }
+.conf-subtitle { color: var(--tagline); font-size: 14px; font-style: italic; margin: 0 0 16px; }
+.conferences-page .conf-highlights { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+.conferences-page .highlight { min-width: 0; }
+.conf-filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.conf-filter { background: var(--bg); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; font-weight: 500; line-height: 1.4; font-family: inherit; font-size: 12px; padding: 6px 12px; cursor: pointer; }
+.conf-filter:hover { color: var(--accent); border-color: var(--accent); }
+.conf-filter.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.conf-filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.conf-year { display: flex; align-items: center; gap: 15px; color: var(--muted); font-size: 25px; font-weight: 400; margin: 14px 0 8px; }
+.conf-year::before { content: ''; flex: 1; height: 1px; background: var(--line); }
+.conf-entry { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 20px; align-items: start; padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+.conf-entry:last-child { border-bottom: 0; }
+.conf-entry[hidden], .conf-year-group[hidden], .conf-visual img[hidden] { display: none; }
+.conf-visual { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.conf-visual img { display: block; width: 100%; height: auto; max-height: 150px; object-fit: contain; background: var(--box); border-radius: 5px; }
+.conf-label { font-size: 12px; font-weight: 650; text-align: center; border-radius: 4px; padding: 5px 8px; }
+.avs-label { background: #315677; color: #fff; }
+.aps-label { background: #365c91; color: #fff; }
+.odu-label { background: #e5edf5; color: #18344a; }
+.chair-label { background: #66558c; color: #fff; }
+.seminar-label { background: #285e56; color: #fff; }
+.vas-label { background: #526f88; color: #fff; }
+.conf-content { min-width: 0; }
+.conf-type { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: 11px; font-weight: 600; margin-bottom: 3px; }
+.conf-content h3 { color: var(--heading); font-size: 16px; font-weight: 650; line-height: 1.4; margin: 0 0 4px; }
+.conf-authors { color: var(--ink); font-size: 13px; line-height: 1.55; margin: 0 0 3px; }
+.conf-authors strong { color: var(--heading); font-weight: 750; }
+.conf-event { color: var(--tagline); font-size: 13px; font-weight: 550; margin: 0 0 3px; }
+.conf-location { color: var(--muted); font-size: 12px; margin: 2px 0; }
+.conf-location i { color: var(--accent); margin-right: 5px; }
+.conf-description { color: var(--ink); font-size: 12px; margin: 3px 0; }
+.conf-award { display: inline-flex; align-items: center; gap: 6px; background: var(--tag); color: var(--heading); border-radius: 4px; font-size: 11px; font-weight: 600; padding: 4px 8px; margin-top: 4px; }
+.conf-award i { color: #b88a35; }
+.conf-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.conf-links a { display: inline-flex; align-items: center; background: var(--box); color: var(--accent); border: 1px solid var(--line); border-radius: 4px; padding: 4px 9px; font-size: 11px; text-decoration: none; }
+.conf-links a:hover { background: var(--tag); border-color: var(--accent); }
+.conf-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 901px) and (max-height: 850px) {
+    .conferences-page { padding-top: 14px; }
+    .conf-entry { grid-template-columns: 135px minmax(0,1fr); gap: 16px; padding: 8px 0 10px; }
+    .conf-content h3 { font-size: 15px; }
+}
+@media (max-width: 700px) {
+    .conferences-page h1 { font-size: 25px; }
+    .conferences-page .conf-highlights { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .conf-entry { grid-template-columns: 110px minmax(0,1fr); gap: 12px; }
+    .conf-content h3 { font-size: 14px; }
+    .conf-authors,.conf-event { font-size: 12px; }
+    .conf-label { font-size: 10px; }
+}
+@media (max-width: 450px) {
+    .conf-entry { grid-template-columns: 1fr; gap: 8px; }
+    .conf-visual { width: 150px; }
+    .conf-year { font-size: 22px; }
+}
